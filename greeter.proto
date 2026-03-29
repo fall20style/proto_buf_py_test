@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package greeter;
+
+// 서비스 정의
+service Greeter {
+  // 단일 요청/응답 메서드
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+}
+
+// 요청 메시지
+message HelloRequest {
+  string name = 1;
+}
+
+// 응답 메시지
+message HelloReply {
+  string message = 1;
+}
+
