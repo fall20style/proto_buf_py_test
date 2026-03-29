@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # 1. gRPC 서버 서비스
+  grpc-server:
+    build: .
+    container_name: grpc-server-container
+    ports:
+      - "50051:50051"
+    networks:
+      - grpc-net
+    restart: always
+
+  # 2. gRPC 클라이언트 서비스
+  grpc-client:
+    build: .
+    container_name: grpc-client-container
+    # 서버 실행 후 실행되도록 의존성 설정
+    depends_on:
+      - grpc-server
+    networks:
+      - grpc-net
+    # 클라이언트는 서버 호출 후 종료되지 않게 하거나 특정 로직 실행
+    command: ["python3", "grpc_client.py"]
+
+networks:
+  grpc-net:
+    driver: bridge
+
